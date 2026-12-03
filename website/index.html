@@ -1,0 +1,245 @@
+<title>Stickman Ships</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: a link-in-bio page, one phone-width column: avatar, accounts, then one big button per video that opens to its skills. Single dark look on purpose: the stickman's room wall. */
+:root {
+  --wall: #20323a;
+  --wall-deep: #172429;
+  --desk: #2a4049;
+  --cream: #f6efe2;
+  --muted: #b9c3c0;
+  --amber: #f4b942;
+  --line: #3a535c;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--wall);
+  color: var(--cream);
+  font: 16px/1.55 var(--body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 40px 56px;
+}
+a { color: var(--amber); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+.page { max-width: 520px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+
+.profile { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 6px; margin-bottom: 8px; }
+.profile img { width: 104px; height: 104px; border-radius: 50%; border: 4px solid var(--cream); display: block; }
+.profile h1 { font: 800 2rem/1.1 var(--display); margin: 10px 0 0; letter-spacing: -0.01em; }
+.handle { font: 500 0.9rem var(--mono); color: var(--muted); margin: 0; }
+.bio { margin: 6px 0 0; max-width: 40ch; color: var(--cream); text-wrap: balance; }
+
+.btn { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; padding: 12px 20px; border-radius: 16px; font-weight: 600; text-decoration: none; text-align: center; }
+.btn.main { background: var(--cream); color: var(--wall-deep); }
+.btn.main span { font: 500 0.82rem var(--mono); color: var(--desk); }
+.btn.main:hover { background: var(--amber); }
+
+.section { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
+.section h2 { font: 800 1.3rem/1.2 var(--display); margin: 0; }
+.filters { display: flex; gap: 6px; flex-wrap: wrap; }
+.filters button { font: 600 0.82rem var(--body); color: var(--cream); background: transparent; border: 2px solid var(--line); border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+.filters button[aria-pressed="true"] { background: var(--amber); border-color: var(--amber); color: var(--wall-deep); }
+.hint { margin: -6px 0 0; color: var(--muted); font-size: 0.88rem; }
+
+ul.links { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+details { background: var(--wall-deep); border: 2px solid var(--line); border-radius: 16px; min-width: 0; }
+details[open] { border-color: var(--cream); }
+summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: center; padding: 14px 18px; min-height: 56px; }
+summary::-webkit-details-marker { display: none; }
+summary .t { font-weight: 600; line-height: 1.3; min-width: 0; }
+summary .tag { grid-column: 1; font: 600 0.7rem var(--body); text-transform: uppercase; letter-spacing: 0.08em; color: var(--amber); }
+summary .tag.learn { color: var(--muted); }
+summary .chev { grid-column: 2; grid-row: 1 / span 2; width: 28px; height: 28px; border-radius: 50%; background: var(--desk); display: grid; place-items: center; font-size: 0.9rem; }
+details[open] .chev { transform: rotate(180deg); }
+.body { padding: 0 18px 18px; }
+.body > p { margin: 0 0 10px; color: var(--muted); font-size: 0.95rem; }
+.watch { font-weight: 600; font-size: 0.92rem; }
+.skills { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 12px; }
+.skill { border-top: 1px solid var(--line); padding-top: 12px; min-width: 0; }
+.skill-top { display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: baseline; }
+.skill-name { font: 500 0.95rem var(--mono); color: var(--cream); }
+.skill-by { font-size: 0.85rem; color: var(--muted); }
+.skill p { margin: 4px 0 6px; color: var(--muted); font-size: 0.92rem; }
+.cmd { display: flex; gap: 8px; align-items: stretch; margin-top: 6px; }
+.cmd code { flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; font: 500 0.8rem/1.4 var(--mono); background: var(--wall); border: 1px solid var(--line); border-radius: 8px; padding: 9px 10px; color: var(--cream); }
+.cmd button { font: 600 0.78rem var(--body); color: var(--wall-deep); background: var(--cream); border: 0; border-radius: 8px; padding: 0 10px; cursor: pointer; min-width: 60px; }
+.cmd button.ok { background: var(--amber); }
+.note { margin: 12px 0 0; font-size: 0.88rem; color: var(--amber); }
+
+footer { margin-top: 24px; text-align: center; color: var(--muted); font-size: 0.8rem; }
+footer p { margin: 0 0 4px; }
+@media (prefers-reduced-motion: no-preference) {
+  .btn, .filters button, .cmd button, .chev { transition: background-color .15s, color .15s, transform .2s; }
+}
+</style>
+
+<main class="page">
+  <header class="profile">
+    <img src="data:image/jpeg;base64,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" alt="Stickman Ships profile picture: a cream stickman on a teal wall">
+    <h1>Stickman Ships</h1>
+    <p class="handle">@stickmanships</p>
+    <p class="bio">A stickman explains Claude skills and teaches programming habits, one short video at a time.</p>
+  </header>
+
+  <a class="btn main" href="https://www.youtube.com/@StickmanShips" target="_blank" rel="noopener">YouTube <span>@StickmanShips</span></a>
+  <a class="btn main" href="https://www.tiktok.com/@stickmanship" target="_blank" rel="noopener">TikTok <span>@stickmanship</span></a>
+  <a class="btn main" href="https://www.instagram.com/stickmanships/" target="_blank" rel="noopener">Instagram <span>@stickmanships</span></a>
+
+  <div class="section">
+    <h2>Skills from the videos</h2>
+    <div class="filters" role="group" aria-label="Filter videos">
+      <button type="button" id="f-all" data-f="all" aria-pressed="true">All</button>
+      <button type="button" id="f-skill" data-f="skill" aria-pressed="false">Skills</button>
+      <button type="button" id="f-learn" data-f="learn" aria-pressed="false">Lessons</button>
+    </div>
+  </div>
+  <p class="hint">Tap a video to get its skill links and install lines.</p>
+
+  <ul class="links" id="episodes"></ul>
+
+  <footer>
+    <p>Skills belong to their authors. Not affiliated with or sponsored by them.</p>
+    <p>Animation, music and sound are original. Voice is AI-generated.</p>
+  </footer>
+</main>
+
+<script>
+// Newest first. To add a video: copy one entry. "watch" can hold the post's own URL; without it the card searches the YouTube channel.
+const VIDEOS = [
+  { type: "skill", title: "Your AI codes alone. Give it 72 agents", search: "ECC",
+    about: "A cooking-show kitchen: ECC brings a whole brigade that plans, tests, reviews and remembers before the code ships.",
+    skills: [
+      { name: "ECC", by: "affaan-m", repo: "https://github.com/affaan-m/ECC", what: "One Claude Code plugin with 72 agents and 328 skills, loaded only when needed.",
+        cmds: ["/plugin marketplace add https://github.com/affaan-m/ECC", "/plugin install ecc@ecc"] } ],
+    note: "Install it once. Installing twice can double everything." },
+  { type: "skill", title: "Why pay a tutor? Try 5 Claude skills first", search: "5 Claude skills",
+    about: "Five skills that stand in for a tutor, an advisor and a researcher.",
+    skills: [
+      { name: "chief-of-staff", by: "alirezarezvani", repo: "https://github.com/alirezarezvani/claude-skills", what: "Raise money or cut costs? Your C-suite advisors answer as one.",
+        cmds: ["/plugin marketplace add alirezarezvani/claude-skills", "/plugin install c-level-skills@claude-code-skills"] },
+      { name: "anatomy", by: "wheresryan22", repo: "https://github.com/wheresryan22/anatomy", what: "Ask how anything works and get a moving, interactive machine.",
+        cmds: ["npx skills add wheresryan22/anatomy -g -a claude-code"] },
+      { name: "teach", by: "mattpocock", repo: "https://github.com/mattpocock/skills", what: "Teaches you a new topic over several lessons, in its own folder.",
+        cmds: ["npx -y skills add mattpocock/skills --skill teach --agent claude-code"] },
+      { name: "marketing-psychology", by: "coreyhaines31", repo: "https://github.com/coreyhaines31/marketingskills", what: "Names the biases behind why buyers hesitate, and how to use them honestly.",
+        cmds: ["npx skills add coreyhaines31/marketingskills --skill marketing-psychology -a claude-code"] },
+      { name: "last30days", by: "mvanhorn", repo: "https://github.com/mvanhorn/last30days-skill", what: "Searches 30 days of a topic across many sites and writes one cited brief.",
+        cmds: ["/plugin marketplace add mvanhorn/last30days-skill", "/plugin install last30days"] } ] },
+  { type: "skill", title: "5 skills that stop Claude Code eating your tokens", search: "eating your tokens",
+    about: "Level one: an adventurer with a bag of tokens fills his inventory with five skills, in the order of one working session.",
+    skills: [
+      { name: "session-report", by: "Anthropic", repo: "https://github.com/anthropics/claude-plugins-official", what: "A report of where your tokens went, with the most expensive prompts.",
+        cmds: ["/plugin install session-report@claude-plugins-official"] },
+      { name: "claude-md-improver", by: "Anthropic", repo: "https://github.com/anthropics/claude-plugins-official", what: "Grades your CLAUDE.md, shows a report, and fixes it after you approve.",
+        cmds: ["/plugin install claude-md-management@claude-plugins-official"] },
+      { name: "research · prototype · diagnosing-bugs", by: "mattpocock", repo: "https://github.com/mattpocock/skills", what: "Reads docs in a fresh context, answers questions with throwaway code, and reproduces a bug before fixing it. One plugin brings all three.",
+        cmds: ["/plugin install mattpocock-skills@claude-plugins-official"] } ] },
+  { type: "skill", title: "Your AI never asks questions. This skill fixes that", search: "grill-me",
+    about: "grill-me makes the AI ask you numbered questions, each with a recommended answer, before it writes any code.",
+    skills: [
+      { name: "grill-me", by: "mattpocock", repo: "https://github.com/mattpocock/skills", what: "Part of Matt Pocock's skills plugin.",
+        cmds: ["/plugin install mattpocock-skills@claude-plugins-official"] } ] },
+  { type: "learn", title: "/compact re-read 348,000 tokens. Here's when to run it", search: "compact",
+    about: "A blacksmith lesson: a warm prompt cache is hot iron. Compact before you walk away, not after. Done with a chat? /clear costs nothing.",
+    skills: [
+      { name: "/compact", by: "built into Claude Code", repo: "https://code.claude.com/docs/en/prompt-caching", repoLabel: "Prompt caching docs", what: "Summarizes the chat so far. Cheap while the cache is warm, full price after a long break.",
+        cmds: ["/compact"] } ] },
+  { type: "skill", title: "Tired of your AI building THIS? I tested the fix", search: "UI UX Pro Max",
+    about: "A TV-ad parody that turns into an honest test of a design skill for landing pages.",
+    skills: [
+      { name: "ui-ux-pro-max", by: "nextlevelbuilder", repo: "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill", what: "Picks a style, palette and fonts for your product, and checks the page before delivery. Needs Python 3.",
+        cmds: ["/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill", "/plugin install ui-ux-pro-max@ui-ux-pro-max-skill"] } ] },
+  { type: "skill", title: "Your AI is leaking tokens. 3 skills that patch it", search: "leaking tokens",
+    about: "A plumber comic: three different kinds of token waste, and the skill that patches each one.",
+    skills: [
+      { name: "caveman", by: "JuliusBrussee", repo: "https://github.com/JuliusBrussee/caveman", what: "Makes the AI's answers short.",
+        cmds: ["npx skills add JuliusBrussee/caveman --skill caveman"] },
+      { name: "caveman-compress", by: "JuliusBrussee", repo: "https://github.com/JuliusBrussee/caveman", what: "Shrinks memory files like CLAUDE.md, which are read at every session start. Keeps a backup.",
+        cmds: ["npx skills add JuliusBrussee/caveman --skill caveman-compress"] },
+      { name: "handoff", by: "mattpocock", repo: "https://github.com/mattpocock/skills", what: "Packs a long chat into one note for a fresh session.",
+        cmds: ["npx skills add mattpocock/skills --skill handoff"] } ] },
+  { type: "skill", title: "In a world where AI codes before you finish your sentence", search: "superpowers",
+    about: "A movie-trailer parody: the AI asks first, plans, tests red then green, and gets reviewed.",
+    skills: [
+      { name: "superpowers", by: "Jesse Vincent (obra)", repo: "https://github.com/obra/superpowers", what: "A workflow plugin for Claude Code: brainstorm, plan, test first, review.",
+        cmds: ["/plugin install superpowers@claude-plugins-official"] } ] },
+  { type: "skill", title: "My AI broke my animation. This skill fixes it.", search: "motion design",
+    about: "The AI's broken launch-card animation, fixed with timing and easing rules.",
+    skills: [
+      { name: "motion-design", by: "LottieFiles", repo: "https://github.com/LottieFiles/motion-design-skill", what: "Motion design principles for UI animation: timing, easing, choreography.",
+        cmds: ["npx skills add LottieFiles/motion-design-skill"] } ] },
+  { type: "skill", title: "Make your AI talk like a caveman and save tokens", search: "caveman",
+    about: "Fewer words from the AI, fewer tokens spent.",
+    skills: [
+      { name: "caveman", by: "JuliusBrussee", repo: "https://github.com/JuliusBrussee/caveman", what: "Makes the AI answer in short caveman speech.",
+        cmds: ["npx skills add JuliusBrussee/caveman -g"] } ] },
+  { type: "learn", title: "Your AI writes too much code. This skill fixes it.", search: "ponytail",
+    about: "A lesson in writing less: reuse what you already have and write only the code you need.",
+    skills: [
+      { name: "ponytail", by: "Dietrich Gebert", repo: "https://github.com/DietrichGebert/ponytail", what: "Makes your AI coding agent reuse existing code and keep changes small.", cmds: [] } ] },
+  { type: "skill", title: "How to use the antislop skill in 30 seconds", search: "antislop",
+    about: "Run one command, pick your skills, install location and AI agent.",
+    skills: [
+      { name: "antislop", by: "miqdadbadjuber", repo: "https://github.com/miqdadbadjuber/anti-slop", what: "Rules that stop generic AI-looking design, code and copy.",
+        cmds: ["npx antislop-ai"] } ] },
+];
+
+const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+const link = (href, text) => { const a = el("a", null, text); a.href = href; a.target = "_blank"; a.rel = "noopener"; return a; };
+
+function copyButton(code) {
+  const b = el("button", null, "Copy");
+  b.type = "button";
+  b.setAttribute("aria-label", "Copy " + code.textContent);
+  b.addEventListener("click", () => {
+    const done = () => { b.textContent = "Copied"; b.classList.add("ok"); setTimeout(() => { b.textContent = "Copy"; b.classList.remove("ok"); }, 1500); };
+    navigator.clipboard.writeText(code.textContent).then(done, () => {
+      const r = document.createRange(); r.selectNodeContents(code);
+      const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+      b.textContent = "Ctrl+C";
+    });
+  });
+  return b;
+}
+
+
+const list = document.getElementById("episodes");
+VIDEOS.forEach(v => {
+  const li = el("li"); li.dataset.type = v.type;
+  const d = el("details");
+  const sum = el("summary");
+  sum.append(el("span", "t", v.title), el("span", "tag" + (v.type === "learn" ? " learn" : ""), (v.type === "learn" ? "Lesson" : "Skill") + " · " + v.skills.map(s => s.name).join(", ")), el("span", "chev", "▾"));
+  sum.lastChild.setAttribute("aria-hidden", "true");
+  const body = el("div", "body");
+  body.append(el("p", null, v.about));
+  // shortcut: links to a channel search, not the post itself; put the real post URL in "watch" once it is known.
+  const w = link(v.watch || "https://www.youtube.com/@StickmanShips/search?query=" + encodeURIComponent(v.search), "Watch the video →");
+  w.className = "watch"; body.append(w);
+  const ul = el("ul", "skills");
+  v.skills.forEach(s => {
+    const sk = el("li", "skill");
+    const top = el("div", "skill-top");
+    const by = el("span", "skill-by", "by " + s.by + " · ");
+    by.append(link(s.repo, s.repoLabel || "Source"));
+    top.append(el("span", "skill-name", s.name), by);
+    sk.append(top, el("p", null, s.what));
+    s.cmds.forEach(c => { const row = el("div", "cmd"); const code = el("code", null, c); row.append(code, copyButton(code)); sk.append(row); });
+    ul.append(sk);
+  });
+  body.append(ul);
+  if (v.note) body.append(el("p", "note", v.note));
+  d.append(sum, body); li.append(d); list.append(li);
+});
+
+document.querySelectorAll(".filters button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".filters button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  list.querySelectorAll("li[data-type]").forEach(li => { li.hidden = b.dataset.f !== "all" && li.dataset.type !== b.dataset.f; });
+}));
+</script>
