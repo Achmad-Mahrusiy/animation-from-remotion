@@ -152,7 +152,8 @@ export const Stickman: React.FC<{
   headFill?: string;
   bendy?: boolean;
   eyes?: number; // 1 open (the default, drawn as before), 0 closed; in between the lids droop
-}> = ({ pose: p, thumb, ponytail = false, headFill = WALL, bendy = false, eyes = 1 }) => {
+  mouth?: number; // 0 (the default) draws the old smile line; above 0 the mouth opens for speech, 1 wide
+}> = ({ pose: p, thumb, ponytail = false, headFill = WALL, bendy = false, eyes = 1, mouth = 0 }) => {
   const path = (...points: P[]) =>
     bendy && points.length === 3
       ? curved(points[0], points[1], points[2])
@@ -247,11 +248,22 @@ export const Stickman: React.FC<{
           <ellipse key={dx} cx={faceX + dx} cy={faceY - 12 + (1 - eyes) * 4} rx={10} ry={10 * eyes} fill={INK} />
         ),
       )}
-      <path
-        d={`M${faceX - 26} ${faceY + 26} Q${faceX} ${faceY + 26 + p.smile * 26} ${faceX + 26} ${faceY + 26}`}
-        {...line}
-        strokeWidth={10}
-      />
+      {mouth > 0.02 ? (
+        // Talking: the smile flattens into the top lip and the jaw drops below it.
+        <path
+          d={`M${faceX - 26} ${faceY + 24} Q${faceX} ${faceY + 24 + p.smile * 12 - mouth * 4} ${faceX + 26} ${faceY + 24} Q${faceX} ${faceY + 24 + p.smile * 12 + 10 + mouth * 40} ${faceX - 26} ${faceY + 24} Z`}
+          fill="#5a1f24"
+          stroke={INK}
+          strokeWidth={8}
+          strokeLinejoin="round"
+        />
+      ) : (
+        <path
+          d={`M${faceX - 26} ${faceY + 26} Q${faceX} ${faceY + 26 + p.smile * 26} ${faceX + 26} ${faceY + 26}`}
+          {...line}
+          strokeWidth={10}
+        />
+      )}
     </g>
   );
 };

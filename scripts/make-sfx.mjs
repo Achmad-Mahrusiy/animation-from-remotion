@@ -363,4 +363,28 @@ makeBed("bgm-ecc", 31.6, 108, [
   { root: 41.2, notes: [164.81, 207.65, 246.94, 329.63] },
 ]);
 
+// AI mistakes taxi ride: easy night-drive Bbmaj7-Gm7-Ebmaj7-F7 at 94 bpm, long enough for the 71 s dialogue.
+makeBed("bgm-mistakes", 71.7, 94, [
+  { root: 58.27, notes: [233.08, 293.66, 349.23, 440] },
+  { root: 49, notes: [196, 233.08, 293.66, 349.23] },
+  { root: 38.89, notes: [155.56, 196, 233.08, 293.66] },
+  { root: 43.65, notes: [174.61, 220, 261.63, 311.13] },
+]);
+
+// Word factory tour: steady Dm7-Bbmaj7-Gm7-A7 at 100 bpm, long enough for the 75 s Claude explainer (stop 7 added).
+makeBed("bgm-inside", 75.4, 100, [
+  { root: 36.71, notes: [146.83, 174.61, 220, 261.63] },
+  { root: 58.27, notes: [233.08, 293.66, 349.23, 440] },
+  { root: 49, notes: [196, 233.08, 293.66, 349.23] },
+  { root: 55, notes: [220, 277.18, 329.63, 392] },
+]);
+
+// Quiz show: game-show turnaround Cmaj7-A7-Dm7-G7 at 120 bpm for "Why Claude makes things up" (33.3 s take).
+makeBed("bgm-madeup", 34.1, 120, [
+  { root: 65.41, notes: [261.63, 329.63, 392, 493.88] },
+  { root: 55, notes: [220, 277.18, 329.63, 392] },
+  { root: 73.42, notes: [293.66, 349.23, 440, 523.25] },
+  { root: 49, notes: [196, 246.94, 293.66, 349.23] },
+]);
+
 console.log("sfx ok");
