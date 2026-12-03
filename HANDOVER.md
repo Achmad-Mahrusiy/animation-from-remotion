@@ -20,6 +20,9 @@ A Remotion project that makes vertical stickman explainer videos for a new socia
 | Starter pack, "Level one" | Rendered with the owner's ElevenLabs voice (Lucan Rook), sound and music: `out/starter-pack.mp4` (1080x1920, 30 fps, 31.0 s). Code in `src/starter/`, compositions `StarterPack` and `StarterFrames` (review sheets in `out/frame-video/starter-frames/`). Five skills new to the channel, hook A, loops from "because..." back into the hook. Nobody has confirmed the sync by ear, and none of the five skills or install lines has been run. Details in "Starter pack video" below. |
 | Five skills, penthouse tour | Rendered with the owner's ElevenLabs voice (Lucan Rook), sound and music: `out/penthouse-skills.mp4` (1080x1920, 30 fps, 34.65 s). Code in `src/penthouse/`, compositions `PenthouseSkills` and `PenthouseFrames` (sheets in `out/frame-video/penthouse-frames/`, approved by the owner 2026-11-21). Skill facts and sources in `flow/five-skills-luxury-room.md`. Nobody has confirmed sync or balance by ear; no skill or install line has been run. Captions not written yet. |
 | ECC video | Rendered with the owner's ElevenLabs voice (Lucan Rook), sound and music: `out/ecc-kitchen.mp4` (1080x1920, 30 fps, 31.08 s). The owner approved the frames and the sound on 2026-11-23. Captions written the same day ("ECC captions" below). Code in `src/ecc/`, compositions `EccKitchen` and `EccFrames`. ECC has not been installed or run. Not uploaded yet. |
+| AI mistakes video, "Why free AI misses what you meant" | v3 rendered 2026-12-02 from viral Shorts research and the owner's new takes: 2D opening at the laptop, turns 3D when Claude arrives, about 52 s; sync confirmed by the owner 2026-12-02; captions written 2026-12-02 and the owner's answer on "2D then 3D". First version rendered 2026-12-01 with the owner's two ElevenLabs takes, sound and music: `out/ai-mistakes.mp4` (1080x1920, 30 fps, 71.15 s, audio peak -3.2 dB). A dialogue: the stickman prompts some chatbot in a three.js bedroom, Claude (pixel creature from the owner's reference) climbs out of the monitor and explains with a taxi story; the story has its own scenes (3D street, swamp, house front; 2D board, rules, price tag). Re-rendered 2026-12-01 after the owner picked option 3. Code in `src/mistakes/`, composition `AiMistakes` (render with `--gl=angle`). Script and sources in `naskah/ai-mistakes.md`. Stickman line split 1-5 inferred; nobody has confirmed sync or balance by ear. Over the 35 s rule on the owner's request. Captions not written. |
+| How Claude works, "the word factory" | Rebuilt in three.js 2026-12-02 on the owner's order (all sets are lit 3D scenes; overlays and the stickman projected onto them). Rendered 2026-12-02 with the owner's take, sound and music: `out/claude-inside.mp4` (1080x1920, 30 fps, 75 s with stop 7 "data center" added from the owner's second take, over 35 s by the owner's choice; peak measured -3.4 dB before the splice, not re-measured). Code in `src/inside/`, composition `ClaudeInside`. Talking mouth driven by the take's loudness. Render approved by the owner 2026-12-02 (after stop 7 and fixes to the chopper, token scan and server); captions written and saved below. Sync, mouth and balance not confirmed by ear. Details in "How Claude works video" below. |
+| Why Claude makes things up | Built and rendered at 60 fps 2026-12-03 (`out/claude-made-up.mp4`, composition `ClaudeMadeUp`, `src/madeup/`). Night desk room in three.js (owner's TikTok reference). Render approved 2026-12-03; captions written; cover approved 2026-12-03 (`out/claude-made-up-cover.png`, composition `ClaudeMadeUpCover`). Details in "Why Claude makes things up video" below. |
 | Profile picture | Rendered: `out/profile-picture.png` (1080x1080) |
 | Captions and bios | Written, in the sections below |
 | Git | One scaffold commit only. All work is uncommitted. |
@@ -122,7 +125,7 @@ Give each new video its own folder like `src/ponytail/`, with its own timing tab
 3. Match the speech chunks between pauses to the script's phrases, then give the video's own timing table `T` the voice second of each beat. `src/caveman/CavemanVideo.tsx` is the simplest model, because its voice plays at normal speed. If the voice must be sped up, `src/ponytail/PonytailVideo.tsx` shows `VOICE_RATE` and `at()`.
 4. Add a music bed with `makeBed` at the end of `scripts/make-sfx.mjs`, slightly longer than the video. New sounds must go at the end, because the noise generator is seeded and order changes every later sound.
 5. Build the captions, poses, scene panels and `Soundtrack` cues.
-6. Frame by frame first: before any full render, render review sheets of frozen frames into `out/frame-video/<video>-frames/`, look at them yourself, and send them to the owner. Cover every scene, with one frame per cut and one per change inside a scene, taken 15 to 20 frames after the cue so springs and caption words have settled. Captions must end above the set, around y=640. `Frames` and `SHOTS` at the end of `src/uiux/UiuxVideo.tsx` are the model: six frames per image, each labelled with its scene and second. It must be a `Composition` as long as the video, not a `Still`, or every frozen frame is clamped to 0.
+6. No review sheets since 2026-12-01 (owner's decision). Check a few single stills yourself in the scratchpad (one per cut, 15 to 20 frames after the cue; captions end above the set, around y=640), then render the full video for the owner.
 7. Wait for the owner's revisions on those frames. Only then render the video, check the specs and audio levels, and ask the owner to confirm sync by ear. Music and sound effects can go in after the frames are approved.
 
 When the owner replaces a voice file, repeat steps 2 and 3, update the bed length if the duration changed, and render again.
@@ -197,7 +200,8 @@ All of this is in `src/motion/MotionVideo.tsx`.
 
 ## Decisions already made
 
-- **All review frames live in `out/frame-video/`, one folder per video:** `out/frame-video/<video>-frames/`. The owner made that folder on 2026-11-17 and asked for the frames to be kept together there. Render every sheet and still straight into it, never into `out/` itself.
+- **Every new video builds its sets in three.js.** The owner set this on 2026-12-02 ("mulai dari sekarang semua video ... menggunakan library itu"). Sets are `@remotion/three` scenes with light and a camera per shot; the bendy 2D stickman is projected onto them with the same camera; sharp text is SVG on a 3D plane. Render with `--gl=angle`.
+- **(Past videos only; no review frames since 2026-12-01.) All review frames live in `out/frame-video/`, one folder per video:** `out/frame-video/<video>-frames/`. The owner made that folder on 2026-11-17 and asked for the frames to be kept together there. Render every sheet and still straight into it, never into `out/` itself.
 - **Every new video is at most 35 seconds long.** The owner set this on 2026-11-17, after the compact video (31.9 s). It is a ceiling for the finished video, not a target: voice, pauses and the tail after the last word all count. Earlier videos ran 37 to 56.5 s and stay as they are.
 - Vertical 1080x1920, 30 fps, 30 seconds. Voice 1 was 31.56 s, so it is sped up about 5%.
 - All on-screen text in capitals, font Noto Sans KR, words enter with fade and slide using spring.
@@ -209,7 +213,7 @@ All of this is in `src/motion/MotionVideo.tsx`.
 - Every new stickman video gets its own style and its own scenes, so viewers stay. Sound effects may repeat between videos. The details are in "Making the next video".
 - Sound effects stay few and varied. The caveman video has 30 cues of 13 kinds, against about 57 in the ponytail video, and no sound repeats on every scene change. Camera shake is reserved for two moments.
 - Commands that viewers will copy are shown in their real case, as in the caveman video. Other text stays in capitals.
-- Frame by frame before the video: the owner asked on 2026-11-16 that every new video is first sent as review frames, so the result can be seen and revised before a full render. The steps are in "Making the next video".
+- ~~Frame by frame before the video~~ (2026-11-16), replaced on 2026-12-01: the owner no longer wants review frames. New order: script, the owner's voice take, animation built on the measured take, then the owner reviews the full render. Older notes about review sheets describe past videos only.
 - Captions: creative, short, and every piece of information in them must match the video. The owner set this on 2026-11-16: first "as creative as possible, with information that matches the video", then, on seeing a long version, "keep it short". So: a hook line or two, the install lines, the catch if the video has one, and the credit. Write each caption in the video's own style (a trailer voice for the trailer, an ad voice for the ad), and take the facts only from what the video says or shows: no extra numbers, features or claims. Jokes are fine where nobody could read them as a fact. Still include the install lines in their real case and credit the skill's author.
 - The motion design video's first hook ("everything in my video is moving", with bouncing boxes) was rejected by the owner. The hook is now the AI's own broken animation: "My AI just broke my animation." All its captions are `plain`.
 - In that video the red LINEAR button in rule 1 moves at constant speed on purpose, as the bad example, and so do the spinning button and the jumping playhead in the broken hook.
@@ -694,7 +698,7 @@ Every fact in these is one the video says or shows. Two longer sets were written
 
 Added 2026-11-17. A blacksmith: hot iron is the warm prompt cache, cold iron is the expired one. It is video 2 of a three-video test the owner agreed to that day: the same hook formula (a plain pain plus a number in the first line), about 75 words, two token topics without the caveman skill and one topic that is not about tokens. The other two are `/usage` (needs the owner's `/usage` screenshot) and "my AI said done" (needs a real case from the owner).
 
-**Where the number comes from.** The owner's own session log for this project, `~/.claude/projects/C--Users-achma-OneDrive-Dokumen-Animation/10e2e867-…jsonl`: a manual `/compact` on 2026-11-09 at 22:59 UTC, on a chat whose last reply was at 08:53 UTC, with `preTokens` 348,408 and `durationMs` 57,157.
+**Where the number comes from.** The owner's own session log for this project, `~/.claude/projects/C--Users-achma-OneDrive-Dokumen-Animation/10e2e867-â€¦jsonl`: a manual `/compact` on 2026-11-09 at 22:59 UTC, on a chat whose last reply was at 08:53 UTC, with `preTokens` 348,408 and `durationMs` 57,157.
 
 - Measured: the chat's size (348,408 tokens), the gap (about 14 hours), the duration (57 s).
 - Not measured: what that compaction cost. Its usage is not in the log. "The cache is gone, it processes everything again" is how the docs describe a `/compact` after a break longer than the cache lifetime, not a reading.
@@ -1031,7 +1035,7 @@ Formats rotate so the videos do not look interchangeable: Tool Test, Versus Slop
 
 ## AoT comedy shorts (Raka, Ucup, Sinta)
 
-Added 2026-11-10. Five Indonesian comedy shorts about Attack on Titan, with original characters, original scripts and original visuals. Nothing is taken from the Malaka Books video except the topic. Scripts live in the Claude doc "Naskah Animasi AoT — Raka & Ucup".
+Added 2026-11-10. Five Indonesian comedy shorts about Attack on Titan, with original characters, original scripts and original visuals. Nothing is taken from the Malaka Books video except the topic. Scripts live in the Claude doc "Naskah Animasi AoT â€” Raka & Ucup".
 
 | Composition | Script | Length |
 |---|---|---|
@@ -1287,7 +1291,7 @@ Animation, music and sound effects are original. AI voice: ElevenLabs.
 **Reels:**
 
 ```text
-Hold the hire. 🛎️
+Hold the hire. ðŸ›Žï¸
 A tutor, an advisor and a researcher, as five Claude skills.
 
 chief-of-staff
@@ -1351,7 +1355,7 @@ Started 2026-11-23. The owner asked for a stickman video explaining ECC (github.
 - Install lines for the caption: `/plugin marketplace add https://github.com/affaan-m/ECC` then `/plugin install ecc@ecc` (Claude Code 2.1+). Not run. On screen the plan command is `/ecc:plan` (plugin namespace).
 - Proposed style: a cooking-show kitchen brigade. Not chosen yet.
 - 2026-11-23 voice take: `ElevenLabs_2026-11-23T08_15_08_Lucan Rook  - Energetic Male_pvc_s50_sim75_v4.mp3` (in `Dokumen/sound/ai-voice/`, not Downloads), copied to `public/voice-ecc.mp3`, 30.75 s. 23 stretches matched in order to 21 phrases; "loaded / only when needed" and "Twice can double / everything" split at pauses (inferred from lengths). Table in `src/ecc/lines.ts`; in-phrase cues from word gaps, except "checks" (16.9 s), which is an estimate. Video ends at 31.05 s (0.3 s tail for the loop).
-- Style: a cooking show in a restaurant kitchen. The stickman wears a chef's hat; an order ticket at the bottom names the station. Scenes: the line (he stirs a `</>` pot alone, PLAN/TEST/REVIEW signs pop up EMPTY, a bug jumps out of the pot on "before it ships", shake 1), the brigade (neon ECC sign, an `ecc@ecc` box falls on "One install", seven small cooks hop out of it on "a whole team", shake 2), the ticket rail (a planner cook with a clipboard; the ticket types `/ecc:plan` and ticks three boxes), tasting (he tastes from the pot, a TESTS gauge goes red then green, sour face then thumbs up), the pass (a reviewer cook walks in under heat lamps, raises a magnifier on "fresh eyes", a green check lands on the dish), recipe book (he closes the ECC book with a green ribbon at night; the window turns to morning and he opens it again), the pantry (shelves of 48 jars; one jar glows and flies to his hand on "only when needed"), the counter (red beacon; a check for "install once"; a second box lands on the first on "Twice", shake 3; the pot and the cook double with ×2 tags while he facepalms), then the line again with a `/plugin install ecc@ecc` ticket, so it loops.
+- Style: a cooking show in a restaurant kitchen. The stickman wears a chef's hat; an order ticket at the bottom names the station. Scenes: the line (he stirs a `</>` pot alone, PLAN/TEST/REVIEW signs pop up EMPTY, a bug jumps out of the pot on "before it ships", shake 1), the brigade (neon ECC sign, an `ecc@ecc` box falls on "One install", seven small cooks hop out of it on "a whole team", shake 2), the ticket rail (a planner cook with a clipboard; the ticket types `/ecc:plan` and ticks three boxes), tasting (he tastes from the pot, a TESTS gauge goes red then green, sour face then thumbs up), the pass (a reviewer cook walks in under heat lamps, raises a magnifier on "fresh eyes", a green check lands on the dish), recipe book (he closes the ECC book with a green ribbon at night; the window turns to morning and he opens it again), the pantry (shelves of 48 jars; one jar glows and flies to his hand on "only when needed"), the counter (red beacon; a check for "install once"; a second box lands on the first on "Twice", shake 3; the pot and the cook double with Ã—2 tags while he facepalms), then the line again with a `/plugin install ecc@ecc` ticket, so it loops.
 - On screen the steps are "1 PLAN FIRST", "2 TESTS", "3 REVIEW", "4 REMEMBER". Save and resume are shown as words, not as `/save-session` and `/resume-session`, because the plugin's namespaced command names were not confirmed.
 - Traps: shots on a blink were moved (main `(frame + 17) % 87 < 7`, helpers `(frame + i*23) % 97 < 4`). The cooks' last landing (`HOPS`) must finish before the plan cut (frame 299); they start 14 frames before "a whole team". The tasting spoon is drawn over him so it reads at his mouth; the stove spoon is drawn under the pot.
 - 2026-11-23: the owner approved the frames. Sound: voice speech RMS -23.1 dB (0.4 dB under the penthouse take), plays at 1.18. New bed `bgm-ecc` (A-F#m-D-E, 108 bpm, 31.6 s) added last in `scripts/make-sfx.mjs`; md5 of every other sfx file unchanged. Bed -17.3 dB RMS at 0.11, about 15 dB under the voice, ends low for the loop. 36 effect cues of 17 kinds: pops for the station signs, error + impact on the bug (shake 1), sweep for the neon, whoosh + thud for the box, paper when it opens, sparkle + impact as the cooks land (shake 2), keys typing `/ecc:plan`, checks on the ticket, womp on the red taste, chime on green, a step, sparkle and stamp at the pass, paper for the book closing and opening, sparkle + whoosh + click for the jar, beep for the catch, check for "install once", whoosh + impact + thud for the second box (shake 3), womp on "double", paper for the command ticket; nothing on "because". Render `out/ecc-kitchen.mp4`, 31.08 s, peak -4.8 dB (no clipping). Not heard by anyone yet.
@@ -1390,7 +1394,7 @@ Animation, music and sound effects are original. AI voice: ElevenLabs.
 **Reels:**
 
 ```text
-Order up: one AI cook, zero reviewers. 🍳
+Order up: one AI cook, zero reviewers. ðŸ³
 ECC hands it a brigade: plan, test, review, remember.
 
 /plugin marketplace add https://github.com/affaan-m/ECC
@@ -1419,3 +1423,213 @@ Plan, test or review: which one does your AI skip?
 
 Before upload: turn on TikTok's AI label (realistic AI voice). ElevenLabs plan is still unknown; on the free plan "elevenlabs.io" must go in the title. Run the two install lines once. Not in the captions on purpose (not said in the video): Claude Code 2.1+ is required, and the README says to install only from the official repo, npm `ecc-universal`, plugin `ecc@ecc` or ecc.tools.
 
+## AI mistakes video
+
+Started 2026-12-01. The owner first asked how Claude works and how to get answers you can trust; the first draft was Claude Code only. The owner then asked for all AI, free versions first, so every viewer learns their own mistakes when the answer misses. Sources, script, hook scores and style ideas in `naskah/ai-mistakes.md`.
+
+- Order agreed with the owner: script first, the owner generates the voice, then the animation is built on that take. The skill was changed the same day: review sheets and `<Name>Frames` are gone; the owner reviews the MP4.
+- Script: 82 words, about 32 s, loops "because..." into the hook. Hook A "Why does your free ChatGPT, Gemini or Claude miss what you meant and cost you the whole afternoon?" (The Question, 64 WORKABLE). Hook used: the dialogue hook "You asked your AI for one simple email..." (the owner generated the take with it).
+- Facts from OpenAI, Google (Gemini) and Anthropic pages, read 2026-12-01. No promise of always-correct answers: OpenAI and Anthropic both say hallucinations are reduced, not removed.
+- Claude Cowork left out: paid plans only. This video goes outside the AI-coding niche on the owner's request.
+- 2026-12-01: the owner sent an example (TikTok @vibecodingiseasy, a user and an AI character talking, 99 s). The script became a dialogue: the stickman and the AI as a taxi that never saw your map. About 60 s, over the 35 s rule; the owner decides. Two ElevenLabs voices needed.
+- 2026-12-01: the owner said the explaining AI is Claude, and the stickman uses another AI. Claude says "every chatbot works this way, me included"; no other product is named as the one that fails. Antislop mode for the animation: DURING (owner's answer, this session).
+- Style: a taxi ride, told inside a 3D bedroom (see below).
+- 2026-12-01 voice: two takes, generated separately by speaker. `Downloads/stickman.mp3` -> `public/voice-mistakes-stickman.mp3` (24.69 s, 17 stretches) and `Downloads/claude.mp3` -> `public/voice-mistakes-claude.mp3` (45.87 s, 36 stretches). `src/mistakes/lines.ts` lays the 15 lines end to end with set gaps (1.4 s before "A swamp?!" for the cab ride): speech ends at 70.54 s, video 71.14 s. Claude lines matched by length and syllable peaks. Stickman lines 1-5 are INFERRED from speaking rate (hook = stretches 1-3); VoiceStudio was not running, so nothing transcribed. Nobody has confirmed by ear.
+- Levels: stickman speech RMS -22.6 dB plays at 1.11, Claude -24.3 dB plays at 1.25 (kept 0.7 dB low because the Claude take peaks at -2.5 dB). New bed `bgm-mistakes` (Bbmaj7-Gm7-Ebmaj7-F7, 94 bpm, 71.7 s) added last in `scripts/make-sfx.mjs`; md5 of every other sfx file unchanged. Bed -17.7 dB RMS at 0.11.
+- 2026-12-01 the owner asked for three.js, a bedroom background, "like he is prompting", and Claude appearing after the stickman's first line. Added `@remotion/three` 4.0.547, `three` 0.179.1, `@react-three/fiber` 9.3.0, `@types/three` 0.179.0 (exact versions). `src/mistakes/Room3D.tsx` is the 3D bedroom (bed, window with city lights, desk, monitor, lamp, shelf, plant, rug). The stickman and Claude are 2D drawings placed by projecting world points with the same camera. Seven camera shots, hard cuts, slow push. The owner first chose the taxi story ON the monitor, then on 2026-12-01 switched to option 3: the conversation stays in the bedroom, and the story gets its own full scenes. `src/mistakes/Outside3D.tsx` has a low-poly 3D cab with a face (`Cab3D`) and three 3D cutaways: night street (he hails, hops toward the cab door and fades, the cab drives off), foggy swamp (cab drops in with a splash; he stands in the water, clipped below the water line), and the house front with the blue door (check pops over it). The word road, the score card, the four rules and the price tag are full-screen 2D scenes (`FlatScene`) with the stickman and Claude standing on the floor. The monitor in room shots only shows the chat app now.
+- Claude is drawn from the owner's reference image (2026-12-01): a flat clay pixel creature, block body, two square black eyes, side arms, four legs; no mouth, so he bounces while he talks. He climbs out of the monitor on "Hi" and stands on top of it in room shots; in monitor shots he stands on the desk, bottom right.
+- 2026-12-01 first full render: 71.15 s, 1080x1920, 30 fps, AAC stereo, peak -3.2 dB. 3 shakes (swamp landing, FREE stamp, door check), 57 effect cues (27 of them soft typing keys). Frames from the MP4 at 7 s and 44 s checked: the 3D room renders.
+- Render needs WebGL: `npx remotion render AiMistakes out/ai-mistakes.mp4 --gl=angle`. Without `--gl=angle` the room may render black.
+- Traps: the stickman's head is filled dark (#1f2a3d), so over the bright monitor in the typing shot it reads as a backlit head. Shelf moved up to y 2.16 so Claude fits on the monitor. `npx tsx` was fetched once into the npx cache while checking the timeline (not a project dependency).
+- 2026-12-01 owner's notes on the first render: (1) the stickman's contact with objects looks bad; (2) the start had no spoken line saying what was going on, so a viewer could not tell what the video is about (the opening captions only said WRONG. AGAIN. WHY?); (3) the opening must be the stickman at his laptop, typing a prompt, and the answer not being what he wanted; (4) "first make it in 2D with many frames, then make it 3D". Point 4 has two readings (the video starts in 2D and turns 3D, or a dense 2D draft first and then the 3D build); asked the owner, not decided. The skill's "no review frames" rule stays until the owner answers.
+- Script v2 written 2026-12-01 in `naskah/ai-mistakes.md`: cold open on the prompt (he says "Write a nice email" while typing, reads "Dear Sir or Madam"? out loud, then asks the camera the hook question at about 6-7 s); ends with his better prompt and the good answer read out loud. 163 words, about 67 s. Voice comes as three takes: stickman take A (the three opening lines), stickman take B (six lines), Claude (five lines), so no line has to be guessed again. The v1 takes and `lines.ts` no longer match v2; they get replaced when the new takes arrive.
+- For the rebuild (from the interaction note): poses use fixed screen pixels (TYPE hands at y 1322) while the props are in 3D, so hands miss keys, the cab door and the map. List every contact in v2 (keyboard, monitor, cab door, map, address card) and drive each hand from the projected contact point. Captions over the opening must say the prompt and the answer, not only WRONG.
+- Script v3, 2026-12-01, replaces v2: the owner asked to base it on viral videos. 584 Shorts from 12 channels ranked by views over each channel's median (yt-viral). The outlier skits open on the prompt itself, the AI answers short and literal, and the results get more wrong round by round. v3: three rounds of wrong emails on the monitor (the other chatbot only speaks as on-screen text), his outburst to camera, Claude's one fix (who, what happened, tone, length), free plan beat, retry works. Taxi story dropped, so the stickman stays at his laptop. 109 words, about 44 s. Voice: his first four lines as four separate clips, then one stickman take and one Claude take. Table, beats and blocks in `naskah/ai-mistakes.md`.
+- 2026-12-02 v3 built and rendered (`out/ai-mistakes.mp4`). The owner's new takes replaced the old ones in `public/` (stickman 28.45 s, 19 stretches; claude 18.91 s, 12 stretches). The owner sent one stickman take, not the four separate clips; its 19 stretches matched the 19 script phrases by order and syllable peaks. Claude: "How it should sound" counted 1 peak for 4 syllables, and "How long" + laugh + "Any plan" sit in one block, split at the 14.00 and 14.63 word gaps; not confirmed by ear. Levels: stickman -21.3 dB RMS plays at 0.87, Claude -23.8 dB plays at 1.15. Video about 52.3 s (over the 35 s rule).
+- v3 structure (the owner's "2D first, then 3D", taken as: the video opens in 2D and turns 3D): the three wrong prompts and the outburst are flat 2D shots (side view at the desk, the screen close-up, a front close-up from the laptop camera). On "Because it's guessing" Claude pushes out of the flat screen, the cut goes to 3D, and the camera pulls back from the laptop into the room along a curve that swings right of him. Screen close-ups stay flat in both halves (sharp text). Claude is on the desk right of the laptop. Sticky notes WHO IT'S FOR / WHAT HAPPENED / TONE / LENGTH go on the wall and stay there. The other chatbot never speaks; its replies stream onto the screen word by word.
+- Interaction fix (the owner's complaint about v1): the room now has a laptop (lid hinged, tilted 0.26 rad) and a stool. In 3D the stickman's hip, hands and feet come from projected world points (`HIP`, `KEYS_L/R`, `FOOT_L/R` in `Room3D.tsx`); elbows and knees are solved to keep limb length (`reach` in `MistakesVideo.tsx`). Hands tap while he types. He fades in as the pull-back camera leaves him, instead of popping.
+- Files: `src/mistakes/story.ts` (cues, typing windows, chat messages), `Sets.tsx` (chat app, flat sets, Claude, thought bubble, notes), `Room3D.tsx`, `MistakesVideo.tsx`. `Outside3D.tsx` and the taxi props were deleted. Chat text widths are measured with a canvas in the render browser, times 1.1 (marked `shortcut:` in the code).
+- Self-check: stills at 0.5 scale of every shot type and the 2D-to-3D cut, checked by eye. Not checked: every frame of motion, and nothing heard.
+- 2026-12-02: the owner listened to the v3 render and confirmed the voice sync is right. Next stage: captions (YouTube, Reels, TikTok). Nothing committed yet.
+
+### Captions (v3, 2026-12-02)
+
+Every fact is one the video says or shows. The video is for every chatbot user, so the hashtags leave out #claudecode and #aicoding. No chatbot brand is named as the one that fails. The on-screen replies are parody, and the description says so.
+
+Titles (yt-package title.py): "4 words in, wrong email out #Shorts" 100/100 (used); "The 4 things your AI prompt is missing #Shorts" 94; "Your AI isn't dumb. It's guessing. #Shorts" 76.
+
+YouTube title: `4 words in, wrong email out #Shorts`
+
+2026-12-02 the owner asked for short captions; these replace the longer set.
+
+YouTube description:
+
+```text
+4 words in, wrong email out. Tell your AI: who it's for, what happened, tone, length.
+
+AI voice: ElevenLabs. Replies on screen are parody. Not affiliated with Anthropic.
+#ai #prompting #claude
+```
+
+Reels:
+
+```text
+Your AI isn't dumb. It's guessing. Who, what happened, tone, length.
+#ai #prompting #claude
+```
+
+TikTok:
+
+```text
+4 words in, wrong email out.
+#ai #prompting #claude #fyp
+```
+Before upload: turn on TikTok's AI label (realistic AI voice). The ElevenLabs plan is still unknown; on the free plan "elevenlabs.io" must go in the YouTube title and at the start of the TikTok and Reels captions. Upload the clean `out/ai-mistakes.mp4` to each platform.
+
+Cover (2026-12-02): `out/ai-mistakes-cover.png`, 1080x1920, from the `AiMistakesCover` still (`src/mistakes/Cover.tsx`). It shows the 3D room with him grabbing his head, the prompt and the wrong reply ("...and thank you for the wonderful heater!") pulled out large, Claude on the desk, and the title "4 WORDS IN. / WRONG EMAIL OUT.". Render: `npx remotion still AiMistakesCover out/ai-mistakes-cover.png --gl=angle`. The text sits between y 250 and 830, inside a centred 3:4 crop. Approved by the owner 2026-12-02.
+
+## How Claude works video
+
+Started 2026-12-02. The owner asked for a stickman video explaining how Claude (the LLM) and its system work, completely, with the mouth moving word by word, and asked for viral script references and animation references first.
+
+- Sources, viral table, motion references, hooks, both scripts and the style idea: `naskah/claude-inside.md`. Facts from the Claude glossary, the tracing-thoughts research page, the context-windows page and the tool-use overview, read 2026-12-02 by a fetch agent.
+- Viral research: 20 channels, about 900 Shorts, multiples over each channel's median. Bulk caption fetching was blocked; only two transcripts were read, and several top multiples come from videos older than the 48-video sample, so the evidence is thin.
+- Hook A "How does Claude answer your question, when it never looked the answer up?" 55 WORKABLE (The Question). Runner-up 60 WORKABLE, clumsier to say.
+- Dropped: Constitutional AI (new 2026 page not read), "rereads the chat per token" (not sourced), memory between chats (not sourced).
+- Overlap: the AI mistakes video already says AI predicts the next word.
+- Lip-sync: `Stickman.tsx` has no open mouth yet. Plan: drive an open-mouth amount from the take's loudness (syllable level); exact words only with ElevenLabs timestamps or a transcription.
+- Antislop mode not resolved this session (no saved settings file); asked the owner.
+- 2026-12-02: the owner picked script B, the complete version (about 46 s, over the 35 s rule on the owner's choice).
+- 2026-12-02: the owner swapped "Sources in the caption" for a tease of the next video: "Next time: why it sometimes makes things up." Script B is now 119 words, about 48 s. That promise means the hallucination video is next.
+- 2026-12-02 voice: `Downloads/stickman2.mp3` -> `public/voice-claude-inside.mp3`, 55.56 s (longer than the 48 s estimate), 33 stretches. The script was split into 33 phrases and matched in order, so the mapping is INFERRED from order and length, not independent proof. Table in `src/inside/lines.ts`. Hits (chop, stamps, rhyme, reply, card) sit on measured word gaps written next to them in `InsideVideo.tsx`; other in-phrase cues are shares of the phrase.
+- Antislop mode for this video: DURING (owner's answer, this session).
+- Lip-sync: VoiceStudio was not running and its Whisper model (~1.6 GB) is not downloaded, so no word timestamps. `scripts/mouth-envelope.mjs` turns the take's loudness into one digit (0-3) per frame in `src/inside/mouth.ts`; FLOOR -35 dB was chosen so the mouth is 0-1 in the middle of all 67 measured word gaps of 0.07 s or more. `Stickman` got an optional `mouth` prop (0 = the old smile line, so older videos are unchanged). Re-run the script whenever the take changes.
+- Scenes (hard cuts): gate at night (hook, hard hat drops on "walk inside"), library (book pile feeding a "guess the next word" machine), chopper (blade cuts "your words get chopped" into tokens; 3.5 characters is shown as Claude 4.7+ per the glossary), next-token machine (reel rolls, token added, light sweeps the whole line), rhyme board (our own couplet "MY ROBOT IS RED, / IT NAPS IN ITS BED", rhyme pinned first; not Anthropic's example), grading desk (two people with + and - cards, his stamps HELPFUL and HONEST land where his hand comes down), working-memory tank (chat bubbles slide into the machine, new reply), tool bay (crane lowers a tool, result comes out), jam (NEXT TIME, the machine jams and spits "THE MOON IS MADE OF CHEESE"), gate again for the loop. He is scaled 1.25 in the two gate shots so the mouth reads.
+- Sound: 36 effect cues plus a cricket loop under the jam, about 17 kinds; three shakes (blade, first stamp, jam). Voice -22.9 dB RMS plays at 1.1; new bed `bgm-inside` (Dm7-Bbmaj7-Gm7-A7, 100 bpm, 56.4 s, added last in make-sfx.mjs; md5 of every other sfx file unchanged) measures -17.5 dB and plays at 0.105.
+- Checked: tsc clean, stills of every scene at 0.5 scale, three frames from the MP4 at phone width (mouth readable in the gate shots; in the factory shots it is small), specs, peak. Not checked: every frame of motion, and nothing heard.
+- 2026-12-02 owner's note: the opening must show what the video covers, so viewers are not confused. Added a "TOUR: 6 STOPS" board over the factory in the hook (TRAINING, TOKENS, ONE TOKEN AT A TIME, PEOPLE GRADED IT, MEMORY, TOOLS), revealed one by one from 0.7 s to 4.3 s with a soft click each; the top caption is now "HOW CLAUDE WORKS", then "IT NEVER LOOKED IT UP." The scene headers 1-6 use the same names (`STOPS` in `Sets.tsx`); header 6 became TOOLS with "MISSING FACTS?" under it. Moon moved up-left so it stays clear of the board and his head. Re-rendered, same length and peak.
+- 2026-12-02 owner's note: "gunakan three.js nya, mulai dari sekarang semua video ... menggunakan library itu". The video was rebuilt with three.js (`src/inside/Factory3D.tsx`), same timing, poses, mouth, captions and sound:
+  - One frontal camera per shot (no tilt), lens-shifted so the horizon sits at y=840; 400 px per metre on the z=0 plane from the base camera at [0, 2.025, 6.5]. Because the camera never tilts, a plane facing it maps to the frame by scale + shift, so the SVG overlays use `layerMatrix(cam, z)` and the stickman `standMatrix(cam, z)` and stay glued to the 3D while the camera moves.
+  - `Block` takes the frame-pixel box its front face covers from the base camera at depth z, so the old 2D layout carried over. Things on the floor at another depth must be laid out for that depth: the ground at depth z is at frame y = 840 + 2.025 * 2600 / (6.5 - z).
+  - Inside: one shared hall (concrete floor with the hazard edge in front of his feet, steel back wall with high windows, columns, tanks, pipes, three hanging lamps, a key light with shadows, fog). Each stop adds 3D props: book mountain and belt, chopper gantry over a conveyor, guess machine and tray, chalkboard on an easel, desk and answer stand, glass tank with a pipe, crane with a hazard beam and the tool box, the jamming machine with smoke and red light.
+  - Outside: the factory is 18.5 m back (`GATE_Z = -12`), with brick, saw-tooth roof, chimney smoke, lit windows, sliding doors, street lamp, moon and stars. He stands 0.6 m in front of the z=0 plane, so he is bigger in the talking shots. The tour board stands on a post in front and folds away on "Let's walk inside" so the doors are seen opening; the factory sign is masked where the board covers it.
+  - Each scene has a slow camera move (`SHOTS`), ending on the base framing; punch and the three shakes now move the whole picture as CSS.
+  - SVG only draws on top of the canvas, so a far overlay over a near 3D object needs a mask (done for the sign), and the judges are clipped at the desk top.
+  - Render: `npx remotion render ClaudeInside out/claude-inside.mp4 --gl=angle`. Stills checked: one per scene.
+- 2026-12-02 owner's note: "buat lebih bagus lagi, lebih realistik gerakannya", better lighting, and a new scene with new VO on how a chat travels through devices to the company. Done so far:
+  - Movement (`InsideVideo.tsx`): real walks with planted feet (`WALKS`, `foot`, `kneeOf`: feet stay on the floor while the body passes over them, then swing in an arc; hip bobs lowest when both feet are down; arms swing against the legs). He walks in from off screen at stops 1, 3, 4, 5 and 6, and at the gate he walks away into the open doors (depth 0.6 to -2.8 m, so he shrinks). Standing: slow weight shift between feet instead of a side sway. Talking: head nods and hand pushes on stressed syllables (`ONSETS`, found where the take's loudness jumps from quiet to loud).
+  - Light (`Factory3D.tsx`): image-based reflections (`RoomEnvironment`, low strength), a soft key spot on the action area, cool rim light from the windows, visible light cones under the lamps, moonlight shafts with drifting dust, glow halos on bulbs, screens and alarms; outside a sky gradient, moon halo, glow and spill from the open doors, and a street lamp. ACES tone mapping at exposure 0.95, soft shadows. A first pass at exposure 1.15 washed the hall out; keep it low.
+  - Stop 7, the chat's trip to the data centers (script and sources in `naskah/claude-inside.md`): the owner's take `Downloads/4.mp3` (18.68 s, 9 stretches matched in order to 9 phrases; "from Google" inferred to close stretch 6) is copied to `public/voice-claude-inside-trip.mp3` and spliced into the main take at 48.80 s, after "with a tool.", by `scripts/splice-voice.mjs` (speech loudness matched, +0.52 dB; 10 ms fades; 0.25 s silence before, 0.3 s after) into `public/voice-claude-inside-full.wav`, 74.71 s. Every line after it moved +19.15 s; `lines.ts` and `mouth.ts` were regenerated from the full WAV.
+  - Scene `trip` (`DataCenterSet` in `Factory3D.tsx`): two rows of 18 racks down an aisle with blinking LEDs, a raised tile floor, two rows of ceiling light panels, cable ladders over the racks, a fibre tray over the aisle with traffic pulses, a cool glow at the far end. He walks in holding a phone; on "Your message travels" a bright packet leaves the phone (`PHONE_AT` sits on his left hand in the `PHONE` pose), rides the fibre and flashes into a far rack on "data centers"; on "racks of AI chips" a blue wave runs down both rows from far to near; GOOGLE TPU, AMAZON TRAINIUM, NVIDIA GPU cards pop on each name (names as plain text, no logos); on "streams back" a phone close-up shows "WHERE DO YOU RUN?" and the reply ON AI CHIPS IN BIG DATA CENTERS. lands one token at a time, each token a gold spark flying back from the racks to his phone with a key click.
+  - The tour board now lists 7 stops (DATA CENTER added); caption block "7 DATA CENTER / WHERE DOES IT RUN? / RACKS OF AI CHIPS / BACK ONE TOKEN AT A TIME". The bed `bgm-inside` was lengthened to 75.4 s (md5 of every other sfx file unchanged).
+  - Rendered 2026-12-02: `out/claude-inside.mp4`, 75.0 s, 2249 frames, 51.2 MB (preview `out/claude-inside-preview.mp4`, crf 27, 13.5 MB). Voice peak at its 1.1 volume is -1.4 dB, same as before the splice (measured on the WAV; the mix itself not re-measured). Checked: tsc clean, stills of the trip scene at six moments (lighting, packet, wave, chip cards, chat), five frames from the MP4. Not checked: the splice and the new lines by ear, mouth sync in stop 7, audio peak after the splice (the bundled ffmpeg has no volumedetect).
+  - 2026-12-02 owner's notes on three scenes, after watching the 75 s render:
+    - Stop 2 "chopped": the sentence is now cut one boundary at a time. The gantry spans the whole belt; a blade carriage (SVG, `Chopper`) runs along the beam to each of the four cut lines (`chopLayout` in `Sets.tsx`), drops, and the chunk it frees hops and takes its colour. Cuts at `CHOP_AT` = T.chop + 0/13/26/39 frames (14.85 s to 16.15 s), a stamp sound on each, the shake only on the first.
+    - Stop 3: the dashed pointer is gone. Each new token (BLUE on "adds it", TODAY at the end of "guesses again") gets its own scan from a lens under the machine: a green beam, a bright line running down the token while the scanned part turns green, then a green check badge, with a check sound. On "from everything before it" a green scan bar sweeps the whole line and every token it passes turns green.
+    - Stop 5: the CLAUDE machine is now a server rack (dark cabinet to the floor, 16 unit fronts, two LEDs per unit that blink, flicker fast while it is "READING ALL"), name plate and status screen on top.
+  - Renders can fail on a delayRender timeout (Google Fonts fetch); pass `--timeout=180000`. A failed render leaves the OLD mp4 in place, so check its duration.
+- Next: the owner uploads (clean MP4, original audio) and confirms sync and mouth by ear. The ending promises a video on why Claude makes things up, so that one is next.
+
+### Captions (2026-12-02)
+
+Written after the owner approved the render ("OK, write captions"). Every fact is one the video says or shows; the sources are the pages the script was checked against. No install lines (an explainer, nothing to install). Title ranked with `yt-package/title.py`: 94/100, the first 38 characters keep the subject on mobile. If the ElevenLabs plan is free, add "elevenlabs.io" as "Platform rules" says. Turn on TikTok's AI label (realistic AI voice).
+
+**YouTube title:** `How Claude actually works, in 7 stops #Shorts`
+
+**YouTube description** (shortened 2026-12-02 at the owner's request: Shorts captions stay short):
+
+```text
+How does Claude answer when it never looked the answer up? 7 stops inside the word factory.
+
+Not affiliated with Anthropic. AI voice: ElevenLabs.
+
+#claude #aicoding #llm
+```
+
+Sources the script was checked against (not in the caption any more; usable as a pinned comment): platform.claude.com/docs/en/about-claude/glossary, anthropic.com/research/tracing-thoughts-language-model, platform.claude.com/docs/en/build-with-claude/context-windows, platform.claude.com/docs/en/agents-and-tools/tool-use/overview, anthropic.com/news/expanding-our-use-of-google-cloud-tpus-and-services, platform.claude.com/docs/en/build-with-claude/streaming.
+
+**Cover** (2026-12-02): `out/claude-inside-cover.png`, 1080x1920, from the `ClaudeInsideCover` composition (`src/inside/Cover.tsx`), which renders the video without sound or captions (`InsideVideo bare`) at one frame and puts the title "HOW CLAUDE / ACTUALLY WORKS" on a dark scrim between y 255 and 442, so a centred 3:4 crop keeps it. First version: the factory gate at frame 128 (7-stop board, him shrugging by the locked ANSWERS book); the owner asked to change it. Now: frame 1880 (all three cards settled), the data center with the three chip cards up and him pointing down the lit aisle, phone in hand. Render: `npx remotion still ClaudeInsideCover out/claude-inside-cover.png --frame=1880 --gl=angle`. A `Freeze` inside a one-frame `Still` rendered frame 0 instead, hence the short composition. Approved by the owner 2026-12-02.
+
+**Instagram Reels:**
+
+```text
+It never looked the answer up. So how does Claude answer?
+7 stops inside the word factory: training, tokens, one token at a time, people graded it, memory, tools, data center.
+Which stop surprised you?
+#claude #aicoding #vibecoding
+```
+
+**TikTok:**
+
+```text
+How does Claude answer when it never looked it up? 7 stops.
+Which one surprised you?
+#claude #aicoding #vibecoding #programmer
+```
+
+## Why Claude makes things up video
+
+Started 2026-12-02, the follow-up the "How Claude works" ending promised.
+
+- Feed rules (owner, 2026-12-02, after seeing YouTube grow while TikTok and Instagram stay flat): the first second is the busiest moment with big centred text, at most 35 s, the TikTok caption leads with search words and install lines go to a comment. Seen from outside that day: YouTube 5 subscribers, about 5.7K views over 14 Shorts (old ones keep growing); TikTok 6 followers, 231 likes, about 6.4K views, every video flat between 225 and 680; Instagram 3 followers, play counts not visible logged out. Watch time and completion were not seen, so "viewers swipe in the first seconds" is an inference.
+- Sources read 2026-12-02 in the built-in browser: Anthropic's tracing-thoughts page (hallucination section), OpenAI's "Why language models hallucinate" (2025-09-05), Claude docs "Reduce hallucinations". Quotes, the facts table, the script (82 words), the two hooks with scores and the scene proposal are in `naskah/claude-made-up.md`.
+- Hooks: "Before you trust ChatGPT or Claude again, know the 3 reasons they make things up." 58 WORKABLE; "Before you trust Claude's next fact, know the 3 reasons it makes things up." 57 WORKABLE (in the script). Both The Warning.
+- Hook: the owner's take reads the Claude-only one (57). Not chosen in words: Windows speech recognition, limited to the script's phrases, matched the first stretch to "Before you trust Claude's next fact".
+- Take: `ElevenLabs_2026-12-02T17_33_33_Odom - Upbeat, Energetic, Playful_pvc_s50_sim75_v4.mp3`, copied to `public/voice-made-up.mp3`, 33.31 s. 21 speech stretches matched in order to 21 phrases (`src/madeup/lines.ts`); 11 of them confirmed by the same speech recognition, all in order. Mouth from `scripts/mouth-envelope.mjs` (`src/madeup/mouth.ts`).
+- Style: a late-night TV quiz show (new). Studio: navy stage, a marquee board with chasing bulbs, Claude (the clay pixel creature from the AI mistakes video) at a podium with a buzzer, the stickman as host on the left. "Inside Claude": a warm clay room with the I DON'T KNOW lamp, a big 3D lever, a name-card reader and a ticket printer. Files: `Studio3D.tsx` (3D), `Sets.tsx` (SVG), `MadeUpVideo.tsx` (timeline). Shared helpers (`Rig`, `Env`, `FOV`, `WBox`, `Glow`) are now exported from `src/inside/Factory3D.tsx`, with no change in behaviour.
+- Scenes: cold open (frame 0: buzzer down, answer card THE MOON IS MADE OF CHEESE, MADE UP stamp lands on frame 4 with a shake, big centred IT SOUNDED SO SURE., then 3 REASONS IT MAKES THINGS UP); 1 the next-word reel lands on CHEESE; 2 the scoreboard (GUESS +1, "I DON'T KNOW" 0); 3 the switch (lamp on, ALBERT EINSTEIN card turns it off, ticket PHYSICIST); invent (MAYA VOSS, an invented name, FACTS: NONE, the lever flips anyway with a shake, ticket WON 3 NOBEL PRIZES gets a MADE UP stamp with a shake); the fix (board rules "I DON'T KNOW" IS ALLOWED, SOURCES? SHOW THEM); outro with TONIGHT'S QUESTION on the board, which leads into the opening on replay.
+- 60 fps (owner, 2026-12-03, "so the movement looks smooth"): the composition runs at 60 fps, but the timeline is still written in 30 fps frames. The picture sits in `<Freeze frame={frame / 2}>`, so every spring and move is drawn at the in-between times too; the sound is outside the freeze, and the `Cue` helper doubles the sound cue frames. The mouth blends between its 30 fps values. A still at 60 fps frame 2n matches 30 fps frame n (checked at 8, 1263 and 1582). For stills use 60 fps frame numbers (double the 30 fps one). A 30 fps render from before the change is kept as `out/claude-made-up-30fps.mp4`.
+- Sound: voice measures -23.2 dB RMS (peak -3.6 dB), the same as grill-me, so it plays at 1.2. New bed `bgm-madeup` (Cmaj7-A7-Dm7-G7, 120 bpm, 34.1 s) measures -17.8 dB and plays at 0.115, about 15 dB under the voice; md5 check: only the new file was added. 26 effect cues: a buzzer (error) at frame 0, three stamps and impacts on the three shakes, ding, chime, womp, thuds for the lever, paper, key clicks for the ticket, checks, sparkle; nothing on "because...". Not heard by anyone yet.
+- Lit-up studio (owner, 2026-12-03, after research on bright Shorts backgrounds: Alan Becker, Kurzgesagt, Zack D. Films all use bright, saturated, familiar backgrounds; game-show sets like The Floor and Millionaire use dark studios with strong coloured LEDs): the dark back wall is now an LED video wall (14x9 tiles, a slow blue wave, dimmed above y 2.9 m so captions stay readable, plus a dark fade over the top 700 px of the frame in studio shots), an LED floor, two light towers with crossing coloured beams, and a cyan LED edge on the stage. On each hit the wall, floor and beams flash in the hit's colour: red for made up (frame 0, "zero"), amber for the reel landing, green for +1 and both fix rules; the outro keeps a steady chase. Host head fill is the wall's deep blue #0b2a8a. The inside-Claude room was not changed.
+- New look (owner, 2026-12-03, "kurang cocok", reference https://vt.tiktok.com/ZSs49VHs8/ by @agentmorphy, about 33.7K likes): the quiz-show studio is gone. The reference is a dark room at night lit by a big monitor showing a real-looking app, Claude as a blocky 3D clay creature on the desk, a night window, cinematic close shots. Now: a night desk room (`Room` in `Studio3D.tsx`): violet-blue walls, a window with stars and the moon, a shelf with a warm lamp and a violet LED strip, a desk with a keyboard (violet underglow), a mug, and a big monitor whose screen is a dark chat app (SVG, `AppFrame` and one screen per scene in `Sets.tsx`). Claude is now built in 3D (`VoxelClaude`: box body, square eyes, stub arms, four legs; arms up and proud in the cold open, drop after the stamp, wave in the outro). The monitor glow flashes in each hit's colour. Screens: cold open (question, "The moon is made of cheese. I'm 100% sure." with the MADE UP stamp), reason 1 (the reply "The moon is made of" with a NEXT WORD list rock/dust/ice/cheese/gas; the bars are an illustration, not measured odds; lands on cheese), reason 2 (HOW ANSWERS ARE GRADED: A GUESS +1, "I DON'T KNOW" 0), the fix (two user messages, "It's OK to say 'I don't know'." and "Show me your sources.", each with a green check), outro (empty chat, the question typed again, which loops into the opening). The inside-Claude room was recoloured violet to match. The lit-up studio and the quiz-show versions are replaced; only their notes above remain.
+- Render checked 2026-12-03 (night desk room): `out/claude-made-up.mp4` 33.58 s, 1080x1920, 60 fps, audio present, 21.6 MB. The mix peak was -4.3 dB (no clipping) on the first 60 fps render; the sound has not changed since, apart from the frame-0 cue (a ding instead of the buzzer).
+- Approved by the owner 2026-12-03 ("Approved, write captions"). Sync, mouth and levels were not confirmed by ear in words.
+- Next: a cover (not made yet).
+
+### Captions (2026-12-03)
+
+Written after the owner approved the render. Every fact is one the video says or shows; nothing to install. Title ranked with `yt-package/title.py`: 100/100, 40 characters, so the whole title survives the mobile cut. TikTok caption leads with the search words (feed rule). If the ElevenLabs plan is free, add "elevenlabs.io" as "Platform rules" says. Turn on TikTok's AI label (realistic AI voice).
+
+**YouTube title:** `3 reasons Claude makes things up #Shorts`
+
+**YouTube description:**
+
+```text
+Why does Claude sound so sure when it's wrong? 3 reasons it makes things up, and the fix.
+
+Not affiliated with Anthropic. AI voice: ElevenLabs.
+
+#claude #aihallucination #llm
+```
+
+**Pinned comment (sources):**
+
+```text
+Sources:
+1 and 3: anthropic.com/research/tracing-thoughts-language-model (Hallucinations)
+2: openai.com/index/why-language-models-hallucinate (about language models in general)
+Fix: platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations
+The docs say these tips reduce made-up answers, they don't remove them.
+```
+
+**Instagram Reels:**
+
+```text
+It sounded so sure. It was made up.
+3 reasons Claude makes things up: it must always guess the next word, a guess can score while "I don't know" scores zero, and a name it half knows flips its "I don't know" switch off.
+Have you caught it making something up?
+#claude #aicoding #vibecoding
+```
+
+**TikTok:**
+
+```text
+Why does Claude make things up? AI hallucinations in 3 reasons, plus the fix.
+Have you caught it making something up?
+#claude #aihallucination #aicoding #vibecoding
+```
+
+
+### Cover (2026-12-03)
+
+`out/claude-made-up-cover.png`, composition `ClaudeMadeUpCover` in `src/madeup/Cover.tsx`. It renders `MadeUpVideo bare` (no captions, no sound) at the cold open just after the MADE UP stamp lands: the chat on the monitor ("The moon is made of cheese."), the red stamp, the red hit glow and the worried stickman. Title on a dark scrim above the monitor: "WHY CLAUDE" in cream and "MAKES THINGS UP" on an amber bar, the same layout as the How Claude works cover. The video runs at 60 fps, so the frame number is a 60 fps frame: `npx remotion still ClaudeMadeUpCover out/claude-made-up-cover.png --frame=16 --gl=angle` (30 fps frame 8). The title sits at y 260-440, inside the 3:4 grid crop (y 240-1680). The stickman's left hand touches the frame edge, the same as in the video. The owner approved the cover 2026-12-03.
