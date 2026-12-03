@@ -1,6 +1,6 @@
-# Stages 4 and 5: voice take, sound, music, render
+# Stages 3 and 5: voice take, sound, music, render
 
-## 4. Voice take
+## 3. Voice take (before any animation)
 
 1. Copy the owner's MP3 to `public/voice-<name>.mp3` (keep the original name in HANDOVER).
 2. List the speech stretches:
@@ -11,11 +11,11 @@
 
    It prints the duration and every stretch between pauses (-35 dB, 0.12 s), then the shorter word gaps (-30 dB, 0.05 s). If the take runs past about 34 s, keep it in `voice-raw/` and use `node scripts/trim-voice.mjs <in> <out> 0.4 1.06`, or ask for a shorter take.
 3. **Match stretches to phrases.** If the counts are equal, match in order and say so. If not, find which phrases merged or split by comparing lengths with word counts, and say which were inferred.
-4. Write the measured `[start, length]` pairs into `lines.ts`, set `file`, `seconds`, and change "ESTIMATES" to "MEASURED" with the take's name and date.
-5. Set the shares of in-phrase cues ("ate", "build", "because") from the word gaps, not from guesses.
-6. Re-check every move that must fit before a cut (see the traps in `animation.md`), re-render all four sheets, look at them, and send them.
+4. Write the measured `[start, length]` pairs into a new `src/<name>/lines.ts`, with `file`, `seconds`, and "MEASURED" plus the take's name and date in the header comment.
+5. Note the word gaps for in-phrase cues ("ate", "build", "because") so the animation uses them, not guesses.
+6. If a take replaces one that already has animation, re-check every move that must fit before a cut (see the traps in `animation.md`) and re-render.
 
-## 5. Sound and music (only after the owner approves the frames)
+## 5. Sound and music (after the animation is built and type-checked)
 
 **Voice level.** Remotion's ffmpeg has no `volumedetect`. Decode to WAV and measure speech RMS:
 

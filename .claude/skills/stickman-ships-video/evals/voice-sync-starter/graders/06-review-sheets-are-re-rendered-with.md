@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-Review sheets are re-rendered with the new timing (into the outputs folder) or the reply says exactly which must be re-rendered
+Every move that must finish before a cut is re-checked against the new timing; no review sheets or Frames composition are made
